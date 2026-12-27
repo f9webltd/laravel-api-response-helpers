@@ -23,7 +23,7 @@ trait ApiResponseHelpers
       ?string $key = 'error'
     ): JsonResponse {
         return $this->apiResponse(
-          data: [$key => $this->morphMessage($message)],
+          data: [$key ?? '' => $this->morphMessage($message)],
           code: Response::HTTP_NOT_FOUND
         );
     }
@@ -57,7 +57,7 @@ trait ApiResponseHelpers
       ?string $key = 'error'
     ): JsonResponse {
         return $this->apiResponse(
-          data: [$key => $message ?? 'Unauthenticated'],
+          data: [$key ?? '' => $message ?? 'Unauthenticated'],
           code: Response::HTTP_UNAUTHORIZED
         );
     }
@@ -67,7 +67,7 @@ trait ApiResponseHelpers
       ?string $key = 'error'
     ): JsonResponse {
         return $this->apiResponse(
-          data: [$key => $message ?? 'Forbidden'],
+          data: [$key ?? '' => $message ?? 'Forbidden'],
           code: Response::HTTP_FORBIDDEN
         );
     }
@@ -77,7 +77,7 @@ trait ApiResponseHelpers
       ?string $key = 'error'
     ): JsonResponse {
         return $this->apiResponse(
-          data: [$key => $message ?? 'Error'],
+          data: [$key ?? '' => $message ?? 'Error'],
           code: Response::HTTP_BAD_REQUEST
         );
     }
@@ -96,7 +96,7 @@ trait ApiResponseHelpers
       ?string $key = 'message'
     ): JsonResponse {
         return $this->apiResponse(
-          data: [$key => $this->morphMessage($message)],
+          data: [$key ?? '' => $this->morphMessage($message)],
           code: Response::HTTP_UNPROCESSABLE_ENTITY
         );
     }
@@ -132,7 +132,7 @@ trait ApiResponseHelpers
       ?string $key = 'error'
     ): JsonResponse {
         return $this->apiResponse(
-          data: [$key => $message ?? 'Too Many Requests'],
+          data: [$key ?? '' => $message ?? 'Too Many Requests'],
           code: Response::HTTP_TOO_MANY_REQUESTS
         );
     }
@@ -142,7 +142,7 @@ trait ApiResponseHelpers
       ?string $key = 'error'
     ): JsonResponse {
         return $this->apiResponse(
-          data: [$key => $message ?? 'Conflict'],
+          data: [$key ?? '' => $message ?? 'Conflict'],
           code: Response::HTTP_CONFLICT
         );
     }
