@@ -23,7 +23,7 @@ trait ApiResponseHelpers
       ?string $key = 'error'
     ): JsonResponse {
         return $this->apiResponse(
-          data: [$key ?? '' => $this->morphMessage($message)],  
+          data: [$key ?? '' => $this->morphMessage($message)],
           code: Response::HTTP_NOT_FOUND
         );
     }
